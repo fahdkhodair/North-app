@@ -1,0 +1,11 @@
+import {Router} from 'express';
+import * as productServices from '../services/product.services.js';
+import { authenticate, multerMiddleware} from '../Middleware/index.js';
+const router = Router();
+router.post('/', multerMiddleware.single('image'), productServices.createProduct);
+router.get('/',authenticate, productServices.getAllProducts);
+router.get('/category/:category',authenticate, productServices.getProductsByCategory);
+router.get("/:id",authenticate, productServices.getProductById);
+router.put('/:id', authenticate, productServices.updateProduct);
+router.delete('/:id', authenticate, productServices.deleteProduct);
+export default router;

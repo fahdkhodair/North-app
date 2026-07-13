@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import * as orderServices from '../services/order.services.js';
+import {authenticate} from '../Middleware/index.js';
+const router = Router();
+router.post('/',orderServices.createOrder);
+router.get('/',authenticate,orderServices.getAllOrders);
+router.get('/:id',authenticate,orderServices.getOrderById);
+router.put('/:id',authenticate,orderServices.updateOrder);
+router.delete('/:id',authenticate,orderServices.deleteOrder);
+export default router;
